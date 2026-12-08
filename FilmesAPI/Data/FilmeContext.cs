@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using FilmesAPI.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace FilmesAPI.Data;
 
@@ -8,7 +9,8 @@ public class FilmeContext : DbContext
     {
 
     }
-    public DbSet<FilmesAPI.Models.Filmes> Filmes { get; set; }
+    public DbSet<Filmes> Filmes { get; set; }
+    public DbSet<Cinema> Cinemas { get; set; }
 
 
 
