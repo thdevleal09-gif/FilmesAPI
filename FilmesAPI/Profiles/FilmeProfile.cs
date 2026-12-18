@@ -11,7 +11,8 @@ public class FilmeProfile : Profile
         CreateMap<CreateFilmeDto, Filmes>(); 
         CreateMap<UpdateFilmeDto, Filmes>();
         CreateMap<Filmes, UpdateFilmeDto>();
-        CreateMap<Filmes, ReadFilmeDto>();
+        CreateMap<Filmes, ReadFilmeDto>().ForMember(filmeDto => filmeDto.Sessoes,
+                opt => opt.MapFrom(filme => filme.Sessoes));
     }
 
 

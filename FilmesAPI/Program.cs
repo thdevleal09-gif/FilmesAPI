@@ -9,7 +9,7 @@ var builder = WebApplication.CreateBuilder(args);
 var conectionString = builder.Configuration.GetConnectionString("FilmesConnection");
 
 builder.Services.AddDbContext<FilmeContext>(options =>
-    options.UseMySql(conectionString, ServerVersion.AutoDetect(conectionString)));
+    options.UseLazyLoadingProxies().UseMySql(conectionString, ServerVersion.AutoDetect(conectionString)));
 
 builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 

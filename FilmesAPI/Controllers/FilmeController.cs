@@ -39,16 +39,26 @@ public class FilmeController : ControllerBase
     }
 
     [HttpGet]
-    public IEnumerable<ReadFilmeDto> RecuperarFilme([FromQuery] int skip = 0, [FromQuery] int take = 50)
+    public IEnumerable<ReadFilmeDto> RecuperarFilme([FromQuery] int skip = 0, [FromQuery] int take = 50,
+        [FromQuery] string? nomeCinema = null)
     {
-        return _context.Filmes.Skip(skip).Take(take).Select(filme => _mapper.Map<ReadFilmeDto>(filme));
+        // return _mapper.Map<List<ReadFilmeDto>>(_context.Filmes.Skip(skip).Take(take).ToList());
+
+        if (nomeCinema == null)
+        {
+            return _mapper.Map<List<ReadFilmeDto>>(_context.Filmes.Skip(skip).Take(take).ToList());
+        }
+        return _mapper.Map<List<ReadFilmeDto>>(_context.Filmes.Skip(skip).Take(take).Where(filme => filme.Sessoes
+                .Any(sessao => sessao.Cinema.Nome == nomeCinema)).ToList());
+
     }
+
 
     [HttpGet("{id}")]
     public IActionResult RecuperarFilmePorId(int id)
     {
         var filme = _context.Filmes.FirstOrDefault(filme => filme.Id == id);
-        if(filme == null) return NotFound();
+        if (filme == null) return NotFound();
         var filmeDto = _mapper.Map<ReadFilmeDto>(filme);
         return Ok(filmeDto);
     }

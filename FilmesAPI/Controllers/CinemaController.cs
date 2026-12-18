@@ -2,6 +2,7 @@
 using FilmesAPI.Data;
 using FilmesAPI.Data.Dtos;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace FilmesAPI.Controllers
 {
@@ -27,11 +28,17 @@ namespace FilmesAPI.Controllers
         }
 
         [HttpGet]
-        public IEnumerable<ReadCinemaDto> RecuperarCinemas()
+        public IEnumerable<ReadCinemaDto> RecuperarCinemas([FromQuery] int? enderecoId = null)
         {
-            
-            return _mapper.Map<List<ReadCinemaDto>>(_context.Cinemas.ToList());
-        }
+            // var ListaCinemas = _mapper.Map<List<ReadCinemaDto>>(_context.Cinemas.ToList());
+            // return ListaCinemas;
+
+            if (enderecoId == null)
+            {
+                return _mapper.Map<List<ReadCinemaDto>>(_context.Cinemas.ToList());
+            }
+            return _mapper.Map<List<ReadCinemaDto>>(_context.Cinemas.FromSqlRaw($"SELECT Id, Nome, EnderecoId FROM cinemas where cinemas.EnderecoId = {enderecoId}").ToList());
+        }        
 
         [HttpGet("{id}")]
         public IActionResult RecuperarCinemaPorId(int id)
